@@ -6,9 +6,8 @@ return {
 	tag = "v2.3.0",
 	event = { "BufReadPost", "BufNewFile" },
 	dependencies = {
-		{ "mason-org/mason.nvim", tag = "v2.0.0", opts = {}, cmd = "Mason" },
-		"mason-org/mason-lspconfig.nvim",
-		tag = "v2.0.0",
+		{ "mason-org/mason.nvim", tag = "v2.0.0",  cmd = "Mason" },
+		{ "mason-org/mason-lspconfig.nvim", tag = "v2.0.0", },
 		{ "j-hui/fidget.nvim",    tag = "v1.6.1", opts = {} },
 		"saghen/blink.cmp",
 	},
@@ -84,7 +83,7 @@ return {
 
 		-- Our automated LSP install/enable tool
 		mason_lspconfig.setup({
-			ensure_installed = servers,
+			ensure_installed = vim.tbl_keys(servers),
 			automatic_enable = true,
 		})
 
