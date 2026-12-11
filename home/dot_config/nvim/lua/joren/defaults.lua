@@ -24,8 +24,6 @@ vim.o.scrolloff = 8
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
 -- Eliminate <Esc> timeout
-vim.o.ttimeout = true
-vim.o.ttimeoutlen = 0
 -- Set completeopt to have a better completion experience
 vim.o.completeopt = "menuone,noselect,fuzzy"
 -- NOTE: You should make sure your terminal supports this
