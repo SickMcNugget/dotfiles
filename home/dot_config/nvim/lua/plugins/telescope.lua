@@ -38,9 +38,19 @@ return {
 		end, { desc = "[S]earch [N]eovim friles" })
 
 		if vim.fn.executable("chezmoi") == 1 then
-			local ret = vim.system({ "chezmoi", "source-path" }, { text = true }):wait()
-			local chezmoi_dir = string.gsub(ret.stdout, "\n", "")
 			vim.keymap.set("n", "<leader>sc", function()
+				local ret = vim.system(
+					{ "chezmoi", "source-path" },
+					{ text = true }
+				):wait()
+
+				if ret.code ~= 0 then
+					vim.notify("Failed to get chezmoi source path", vim.log.levels.ERROR)
+					return
+				end
+
+				local chezmoi_dir = vim.trim(ret.stdout)
+
 				builtin.find_files({ cwd = chezmoi_dir, hidden = true })
 			end, { desc = "[S]earch [C]hezmoi files" })
 		end
