@@ -74,6 +74,7 @@ return {
 		-- If I want tool install support, add https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim
 
 		-- Our UI for installing/managing DAPs, LSPs, formatters, linters
+		vim.env.PATH = vim.fn.expand("~/.local/share/nvim/mason-bin") .. ":" .. vim.env.PATH
 		mason.setup({
 			ui = {
 				check_outdated_packages_on_open = false,

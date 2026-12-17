@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -e
+
+COMMAND="$1"
+shift
+
+case "$COMMAND" in
+  init)
+    echo '{"private": true}' > package.json
+    echo "preferSymlinkedExecutables: true" > pnpm-workspace.yaml
+    ;;
+  install|add)
+    packages=()
+    for arg in "$@"; do
+      case "$arg" in
+        --no-save|--save*|--no-package-lock|--global|-g) ;;
+        -*) ;;
+        *) packages+=("$arg") ;;
+      esac
+    done
+    if [[ ${#packages[@]} -gt 0 ]]; then
+      pnpm add "${packages[@]}"
+    else
+      pnpm install
+    fi
+    ;;
+  exec)
+    args=()
+    for arg in "$@"; do
+      [[ "$arg" != "--yes" ]] && args+=("$arg")
+    done
+    pnpm exec "${args[@]}"
+    ;;
+  *)
+    pnpm "$COMMAND" "$@"
+    ;;
+esac
