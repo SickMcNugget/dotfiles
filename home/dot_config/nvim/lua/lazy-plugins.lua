@@ -224,9 +224,53 @@ lazy.setup({
 			vim.g["suda_smart_edit"] = 1
 		end,
 	},
-	-- {
-	-- 	"windwp/nvim-autopairs",
-	-- 	event = "InsertEnter",
-	-- 	config = true,
-	-- },
+	{
+		"windwp/nvim-autopairs",
+		commit = "3172f40",
+		event = "InsertEnter",
+		config = function()
+			local npairs = require("nvim-autopairs");
+			local Rule = require("nvim-autopairs.rule")
+
+			npairs.setup({
+				map_cr = true,
+				enable_bracket_in_quote = false
+			});
+
+			local filetypes = {
+				"javascript",
+				"typescript",
+				"svelte"
+			}
+
+			npairs.add_rules({
+				-- Arrow functions indent properly
+				Rule("=>", ")", filetypes):only_cr(),
+				-- Nested functions indent properly
+				Rule(")", ")", filetypes):only_cr(),
+				-- Svelte {#if ...} ... {/if}
+				Rule("^%s*{#if.*}%s*$", "{/if}", "svelte")
+					:use_regex(true)
+					:end_wise(),
+				-- Svelte {#each ...} ... {/each}
+				Rule("^%s*{#each.*}%s*$", "{/each}", "svelte")
+					:use_regex(true)
+					:end_wise(),
+
+			})
+		end,
+	},
+	{
+		"windwp/nvim-ts-autotag",
+		event = { "InsertEnter" },
+		config = function()
+			require("nvim-ts-autotag").setup({
+				opts = {
+					enable_close = true,
+					enable_rename = true,
+					enable_close_on_slash = false
+				}
+			})
+		end
+	}
 }, lazy_opts)

@@ -6,7 +6,8 @@ return {
 	lazy = false,
 	build = ":TSUpdate",
 	config = function()
-		local parsers = { "bash", "c", "cpp", "lua", "python", "vimdoc", "vim" }
+		local parsers = { "bash", "c", "cpp", "lua", "python", "vimdoc", "vim", "javascript", "typescript", "tsx",
+			"svelte" }
 		require('nvim-treesitter').install(parsers)
 
 		---@param buf integer
