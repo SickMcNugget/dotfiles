@@ -6,9 +6,9 @@ return {
 	tag = "v2.3.0",
 	event = { "BufReadPost", "BufNewFile" },
 	dependencies = {
-		{ "mason-org/mason.nvim", tag = "v2.0.0",  cmd = "Mason" },
+		{ "mason-org/mason.nvim",           tag = "v2.0.0", cmd = "Mason" },
 		{ "mason-org/mason-lspconfig.nvim", tag = "v2.0.0", },
-		{ "j-hui/fidget.nvim",    tag = "v1.6.1", opts = {} },
+		{ "j-hui/fidget.nvim",              tag = "v1.6.1", opts = {} },
 		"saghen/blink.cmp",
 	},
 	config = function()
@@ -62,6 +62,8 @@ return {
 			lua_ls = {},
 			basedpyright = {},
 			ruff = {},
+			svelte = {},
+			ts_ls = {},
 		}
 
 		for server, _ in pairs(servers) do

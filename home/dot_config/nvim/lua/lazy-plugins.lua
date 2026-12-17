@@ -172,6 +172,8 @@ lazy.setup({
 						return { "isort", "black" }
 					end
 				end,
+				typescript = { "prettierd" },
+				javascript = { "prettierd" },
 			},
 		},
 		config = function(_, opts)
